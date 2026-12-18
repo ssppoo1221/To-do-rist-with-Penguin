@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>たまごのまいにち</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+:root {
+  --pink: #ffb6c9;
+  --dark-pink: #ec83a5;
+  --cream: #fff8e9;
+  --purple: #c9b8f4;
+  --text: #66566b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 15%, #fff 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 30%, #fff 0 4px, transparent 5px),
+    linear-gradient(135deg, #fff0f5, #f9eaff, #e9f7ff);
+  background-size: 70px 70px, 100px 100px, cover;
+  color: var(--text);
+  font-family: "DotGothic16", sans-serif;
+  padding: 24px 14px 50px;
+}
+
+button, input { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: none;
+  transition: transform .15s, filter .15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+button:active { transform: scale(.96); }
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: #e77fa2;
+  font-size: clamp(23px, 5vw, 34px);
+  margin: 0 0 8px;
+  text-shadow: 2px 3px #fff;
+}
+
+header p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.panel {
+  background: rgba(255,255,255,.9);
+  border: 3px solid white;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 6px 0 rgba(208,160,190,.2);
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  font-size: 17px;
+  color: #d9779a;
+  margin: 0 0 15px;
+}
+
+/* ペット */
+
+.pet-panel {
+  background: linear-gradient(145deg, #fff9e9, #ffe8f1);
+  text-align: center;
+}
+
+.pet-screen {
+  max-width: 470px;
+  margin: auto;
+  padding: 20px;
+  border: 8px solid #f4b2c7;
+  border-radius: 30px;
+  background: #e8f8ee;
+  box-shadow: inset 0 0 0 4px #fff;
+}
+
+.pet-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.pet-name {
+  font-size: 19px;
+  color: #6b9879;
+}
+
+.pet-character {
+  font-size: 92px;
+  height: 130px;
+  display: grid;
+  place-items: center;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.pet-message {
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 12px;
+  min-height: 40px;
+  margin: 8px 0 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  text-align: left;
+}
+
+.stat {
+  background: white;
+  padding: 9px;
+  border-radius: 12px;
+  font-size: 10px;
+}
+
+.stat-label { margin-bottom: 5px; }
+
+.bar {
+  height: 9px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 50%;
+  border-radius: 10px;
+  transition: width .3s;
+}
+
+.hunger-fill { background: #ffb66f; }
+.happy-fill { background: #f28eb2; }
+.energy-fill { background: #91c9ed; }
+
+.pet-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 12px 17px;
+  border-radius: 14px;
+  background: white;
+  color: var(--text);
+  box-shadow: 0 4px 0 #e6d8e2;
+  font-size: 12px;
+}
+
+.action-btn span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+
+.level-info {
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+.exp-bar {
+  max-width: 240px;
+  height: 8px;
+  background: #fff;
+  border-radius: 10px;
+  margin: 7px auto;
+  overflow: hidden;
+}
+
+.exp-fill {
+  height: 100%;
+  background: #b8a0e8;
+  width: 0%;
+  transition: width .3s;
+}
+
+.evolution-message {
+  color: #d9779a;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+/* レイアウト */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.task-form input[type="text"] {
+  flex: 1 1 150px;
+}
+
+input {
+  min-width: 0;
+  padding: 11px;
+  border: 2px solid #f3d6e3;
+  border-radius: 11px;
+  outline: none;
+  background: #fffafd;
+  color: var(--text);
+}
+
+input:focus { border-color: var(--dark-pink); }
+
+.task-form input[type="date"] {
+  flex: 1 1 140px;
+}
+
+.add-btn {
+  background: var(--pink);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 11px;
+}
+
+.task-count {
+  font-size: 11px;
+  margin-bottom: 12px;
+  color: #a58a9f;
+}
+
+.task-list, .event-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 7px;
+  border-bottom: 1px dashed #efdce6;
+  font-size: 12px;
+}
+
+.task-item input {
+  margin-top: 3px;
+  accent-color: #e78cab;
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.task-item.done .task-name {
+  text-decoration: line-through;
+  opacity: .5;
+}
+
+.task-due {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: #9a83a0;
+}
+
+.task-due.today {
+  color: #d47b31;
+}
+
+.task-due.overdue {
+  color: #d95372;
+  font-weight: bold;
+}
+
+.delete-btn {
+  background: #ffe4eb;
+  color: #c66b8b;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+/* カレンダー */
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.calendar-header strong { font-size: 14px; }
+
+.month-btn {
+  background: #f9e2ed;
+  color: #bd7793;
+  border-radius: 9px;
+  padding: 7px 12px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.weekday {
+  font-size: 10px;
+  padding: 7px 0;
+  color: #b28ca3;
+}
+
+.day {
+  position: relative;
+  background: #fff8fc;
+  border-radius: 10px;
+  min-height: 39px;
+  padding: 9px 2px;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.day.today { border: 2px solid #f3a2bd; }
+
+.day.selected {
+  background: #f6c9dc;
+  color: #8b4e6a;
+}
+
+.day.has-event::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a88bdc;
+}
+
+.selected-date {
+  margin: 16px 0 10px;
+  font-size: 12px;
+  color: #bd7793;
+}
+
+.event-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.event-form input { flex: 1; }
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 8px;
+  border-bottom: 1px dashed #efdce6;
+  font-size: 12px;
+}
+
+.event-item span { flex: 1; }
+
+.empty {
+  text-align: center;
+  color: #b7a4b5;
+  font-size: 11px;
+  padding: 20px 5px;
+}
+
+footer {
+  text-align: center;
+  font-size: 10px;
+  color: #b99db3;
+  margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .panel { padding: 15px; }
+  .pet-screen { padding: 14px; }
+  .stats { gap: 6px; }
+  .stat { padding: 7px 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>♡ たまごのまいにち ♡</h1>
+  <p>ペットといっしょに毎日をすごそう！</p>
+</header>
+
+<section class="panel pet-panel">
+  <h2 class="panel-title">🥚 マイペットのおへや</h2>
+
+  <div class="pet-screen">
+    <div class="pet-top">
+      <span id="clock">00:00</span>
+      <span id="dateText"></span>
+    </div>
+
+    <div class="pet-name">たまちゃん</div>
+    <div class="pet-character" id="petCharacter">🥚</div>
+
+    <div class="pet-message" id="petMessage" aria-live="polite">
+      こんにちは！いっしょにあそぼう！
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">🍎 おなか</div>
+        <div class="bar"><div class="bar-fill hunger-fill" id="hungerBar"></div></div>
+        <div id="hungerText">80%</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">💗 ごきげん</div>
+        <div class="bar"><div class="bar-fill happy-fill" id="happyBar"></div></div>
+        <div id="happyText">80%</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">⚡ げんき</div>
+        <div class="bar"><div class="bar-fill energy-fill" id="energyBar"></div></div>
+        <div id="energyText">80%</div>
+      </div>
+    </div>
+
+    <div class="level-info">
+      <div id="levelText">レベル 1</div>
+      <div class="exp-bar"><div class="exp-fill" id="expBar"></div></div>
+      <div id="expText">EXP 0 / 100</div>
+      <div class="evolution-message" id="evolutionText">
+        まだまだ成長中！
+      </div>
+    </div>
+  </div>
+
+  <div class="pet-actions">
+    <button class="action-btn" onclick="feedPet()"><span>🍙</span>ごはん</button>
+    <button class="action-btn" onclick="playPet()"><span>🎾</span>あそぶ</button>
+    <button class="action-btn" onclick="sleepPet()"><span>🌙</span>ねる</button>
+  </div>
+</section>
+
+<div class="main-grid">
+
+  <section class="panel">
+    <h2 class="panel-title">⭐ きょうのミッション</h2>
+
+    <form class="task-form" id="taskForm">
+      <input id="taskInput" type="text"
+        placeholder="ミッションを入力..." maxlength="80" required>
+      <input id="taskDue" type="date" aria-label="期限">
+      <button class="add-btn" type="submit">追加</button>
+    </form>
+
+    <div class="task-count" id="taskCount">0 / 0 クリア！</div>
+    <ul class="task-list" id="taskList"></ul>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel-title">📅 せいかつカレンダー</h2>
+
+    <div class="calendar-header">
+      <button class="month-btn" id="prevMonth">◀</button>
+      <strong id="monthLabel"></strong>
+      <button class="month-btn" id="nextMonth">▶</button>
+    </div>
+
+    <div class="calendar-grid" id="calendar"></div>
+
+    <div class="selected-date" id="selectedDate"></div>
+
+    <form class="event-form" id="eventForm">
+      <input id="eventInput" type="text"
+        placeholder="予定を入力..." maxlength="80" required>
+      <button class="add-btn" type="submit">追加</button>
+    </form>
+
+    <ul class="event-list" id="eventList"></ul>
+  </section>
+
+</div>
+
+<footer>♡ たまちゃんとすてきな毎日を ♡</footer>
+</div>
+
+<script>
+const STORAGE_KEY = "tamagotchiAppData";
+
+const defaultData = {
+  pet: {
+    hunger: 80,
+    happy: 80,
+    energy: 80,
+    exp: 0,
+    level: 1,
+    lastUpdate: Date.now()
+  },
+  tasks: [],
+  events: {}
+};
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return structuredClone(defaultData);
+
+    const data = JSON.parse(saved);
+
+    return {
+      ...structuredClone(defaultData),
+      ...data,
+      pet: { ...defaultData.pet, ...(data.pet || {}) },
+      tasks: Array.isArray(data.tasks) ? data.tasks : [],
+      events: data.events && typeof data.events === "object"
+        ? data.events : {}
+    };
+  } catch {
+    return structuredClone(defaultData);
+  }
+}
+
+let data = loadData();
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// 日付を YYYY-MM-DD 形式で取得
+function dateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+// =====================
+// ペットの進化
+// =====================
+
+function getEvolution() {
+  const level = data.pet.level;
+
+  if (level >= 5) {
+    return {
+      character: "🐧",
+      name: "ペンギン",
+      message: "最終進化！ペンギンになったよ！"
+    };
+  }
+
+  if (level >= 4) {
+    return {
+      character: "🐥",
+      name: "ひよこ",
+      message: "もうすぐペンギンに進化するよ！"
+    };
+  }
+
+  if (level >= 3) {
+    return {
+      character: "🐤",
+      name: "こどもの鳥",
+      message: "少しずつ大きくなってきたよ！"
+    };
+  }
+
+  if (level >= 2) {
+    return {
+      character: "🐣",
+      name: "ひよこ",
+      message: "元気なひよこに成長したよ！"
+    };
+  }
+
+  return {
+    character: "🥚",
+    name: "たまご",
+    message: "もうすぐ生まれるかも？"
+  };
+}
+
+function updatePet() {
+  const pet = data.pet;
+  const evolution = getEvolution();
+
+  let message = evolution.message;
+  const average = (pet.hunger + pet.happy + pet.energy) / 3;
+
+  if (average < 30) {
+    message = "ちょっと元気がないみたい...";
+  } else if (pet.hunger < 30) {
+    message = "おなかがすいちゃった！";
+  } else if (pet.energy < 25) {
+    message = "ねむくなってきたよ...";
+  } else if (pet.happy < 30) {
+    message = "いっしょにあそびたいな！";
+  }
+
+  document.getElementById("petCharacter").textContent =
+    evolution.character;
+
+  document.getElementById("petMessage").textContent = message;
+
+  document.getElementById("hungerBar").style.width =
+    pet.hunger + "%";
+  document.getElementById("happyBar").style.width =
+    pet.happy + "%";
+  document.getElementById("energyBar").style.width =
+    pet.energy + "%";
+
+  document.getElementById("hungerText").textContent =
+    Math.round(pet.hunger) + "%";
+  document.getElementById("happyText").textContent =
+    Math.round(pet.happy) + "%";
+  document.getElementById("energyText").textContent =
+    Math.round(pet.energy) + "%";
+
+  document.getElementById("levelText").textContent =
+    `レベル ${pet.level}（${evolution.name}）`;
+
+  document.getElementById("expText").textContent =
+    `EXP ${pet.exp} / 100`;
+
+  document.getElementById("expBar").style.width =
+    pet.exp + "%";
+
+  document.getElementById("evolutionText").textContent =
+    pet.level >= 5
+      ? "🐧 ペンギンに最終進化したよ！"
+      : `次の進化まであと ${100 - pet.exp} EXP`;
+
+  saveData();
+}
+
+function addExperience(amount) {
+  const pet = data.pet;
+  const oldLevel = pet.level;
+
+  pet.exp += amount;
+
+  while (pet.exp >= 100) {
+    pet.exp -= 100;
+    pet.level++;
+  }
+
+  if (oldLevel < 5 && pet.level >= 5) {
+    document.getElementById("petMessage").textContent =
+      "おめでとう！ペンギンに最終進化したよ！🐧";
+  } else if (pet.level > oldLevel) {
+    document.getElementById("petMessage").textContent =
+      "レベルアップ！大きくなったよ！";
+  }
+}
+
+function showMessage(message) {
+  document.getElementById("petMessage").textContent = message;
+}
+
+function feedPet() {
+  const pet = data.pet;
+  pet.hunger = Math.min(100, pet.hunger + 25);
+  pet.happy = Math.min(100, pet.happy + 5);
+  addExperience(10);
+  updatePet();
+  showMessage("おいしいごはんを食べたよ！ 🍙");
+}
+
+function playPet() {
+  const pet = data.pet;
+
+  if (pet.energy < 15) {
+    showMessage("疲れているみたい...先に休ませてあげよう！");
+    return;
+  }
+
+  pet.happy = Math.min(100, pet.happy + 25);
+  pet.energy = Math.max(0, pet.energy - 15);
+  pet.hunger = Math.max(0, pet.hunger - 10);
+
+  addExperience(15);
+  updatePet();
+  showMessage("いっしょにあそべてうれしいな！ 🎾");
+}
+
+function sleepPet() {
+  const pet = data.pet;
+  pet.energy = Math.min(100, pet.energy + 35);
+  pet.hunger = Math.max(0, pet.hunger - 5);
+
+  addExperience(5);
+  updatePet();
+  showMessage("ぐっすりおやすみ... 🌙");
+}
+
+// =====================
+// 時間経過
+// =====================
+
+function applyTimeChange() {
+  const pet = data.pet;
+  const now = Date.now();
+
+  const elapsed = Math.floor(
+    (now - pet.lastUpdate) / 60000
+  );
+
+  if (elapsed <= 0) return;
+
+  pet.hunger = Math.max(0, pet.hunger - elapsed * 0.5);
+  pet.happy = Math.max(0, pet.happy - elapsed * 0.15);
+  pet.energy = Math.max(0, pet.energy - elapsed * 0.2);
+  pet.lastUpdate = now;
+}
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("ja-JP", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  document.getElementById("dateText").textContent =
+    now.toLocaleDateString("ja-JP", {
+      month: "numeric",
+      day: "numeric"
+    });
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// =====================
+// ToDoリスト
+// =====================
+
+const taskForm = document.getElementById("taskForm");
+const taskInput = document.getElementById("taskInput");
+const taskDue = document.getElementById("taskDue");
+
+taskForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const text = taskInput.value.trim();
+  const dueDate = taskDue.value;
+
+  if (!text) return;
+
+  data.tasks.push({
+    id: Date.now() + Math.random(),
+    text,
+    dueDate,
+    done: false
+  });
+
+  taskInput.value = "";
+  taskDue.value = "";
+
+  saveData();
+  renderTasks();
+});
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  const completed = data.tasks.filter(task => task.done).length;
+
+  document.getElementById("taskCount").textContent =
+    `${completed} / ${data.tasks.length} クリア！`;
+
+  if (data.tasks.length === 0) {
+    list.innerHTML =
+      '<li class="empty">ミッションはまだないよ！</li>';
+    return;
+  }
+
+  data.tasks.forEach(task => {
+    const li = document.createElement("li");
+    li.className = "task-item" + (task.done ? " done" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.done;
+    checkbox.setAttribute("aria-label", task.text + "を完了");
+
+    checkbox.addEventListener("change", () => {
+      task.done = checkbox.checked;
+
+      if (task.done) {
+        addExperience(10);
+        data.pet.happy = Math.min(100, data.pet.happy + 5);
+        updatePet();
+        showMessage("ミッションクリア！えらいね！");
+      }
+
+      saveData();
+      renderTasks();
+    });
+
+    const content = document.createElement("div");
+    content.className = "task-content";
+
+    const name = document.createElement("span");
+    name.className = "task-name";
+    name.textContent = task.text;
+    content.appendChild(name);
+
+    if (task.dueDate) {
+      const due = document.createElement("span");
+      due.className = "task-due";
+
+      const today = dateKey(new Date());
+
+      if (!task.done && task.dueDate < today) {
+        due.classList.add("overdue");
+        due.textContent = `⚠ 期限切れ：${task.dueDate}`;
+      } else if (!task.done && task.dueDate === today) {
+        due.classList.add("today");
+        due.textContent = `★ 今日まで：${task.dueDate}`;
+      } else {
+        due.textContent = `📅 期限：${task.dueDate}`;
+      }
+
+      content.appendChild(due);
+    } else {
+      const noDue = document.createElement("span");
+      noDue.className = "task-due";
+      noDue.textContent = "期限なし";
+      content.appendChild(noDue);
+    }
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-btn";
+    deleteButton.textContent = "削除";
+    deleteButton.setAttribute("aria-label", task.text + "を削除");
+
+    deleteButton.addEventListener("click", () => {
+      data.tasks = data.tasks.filter(t => t.id !== task.id);
+      saveData();
+      renderTasks();
+    });
+
+    li.append(checkbox, content, deleteButton);
+    list.appendChild(li);
+  });
+}
+
+// =====================
+// カレンダー
+// =====================
+
+let viewDate = new Date();
+let selectedDate = new Date();
+
+function renderCalendar() {
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+
+  document.getElementById("monthLabel").textContent =
+    `${year}年 ${month + 1}月`;
+
+  const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
+
+  weekdays.forEach(day => {
+    const div = document.createElement("div");
+    div.className = "weekday";
+    div.textContent = day;
+    calendar.appendChild(div);
+  });
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
+
+  const todayKey = dateKey(new Date());
+  const selectedKey = dateKey(selectedDate);
+
+  for (let i = 0; i < firstDay; i++) {
+    calendar.appendChild(document.createElement("div"));
+  }
+
+  for (let day = 1; day <= lastDate; day++) {
+    const date = new Date(year, month, day);
+    const key = dateKey(date);
+
+    const button = document.createElement("button");
+    button.className = "day";
+    button.textContent = day;
+
+    if (key === todayKey) button.classList.add("today");
+    if (key === selectedKey) button.classList.add("selected");
+
+    if (data.events[key]?.length) {
+      button.classList.add("has-event");
+    }
+
+    button.addEventListener("click", () => {
+      selectedDate = date;
+      renderCalendar();
+      renderEvents();
+    });
+
+    calendar.appendChild(button);
+  }
+
+  document.getElementById("selectedDate").textContent =
+    "📌 " + selectedDate.getFullYear() + "年" +
+    (selectedDate.getMonth() + 1) + "月" +
+    selectedDate.getDate() + "日の予定";
+}
+
+document.getElementById("prevMonth").addEventListener("click", () => {
+  viewDate.setMonth(viewDate.getMonth() - 1);
+  renderCalendar();
+});
+
+document.getElementById("nextMonth").addEventListener("click", () => {
+  viewDate.setMonth(viewDate.getMonth() + 1);
+  renderCalendar();
+});
+
+// =====================
+// 予定の追加・削除
+// =====================
+
+document.getElementById("eventForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const input = document.getElementById("eventInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const key = dateKey(selectedDate);
+
+  if (!data.events[key]) {
+    data.events[key] = [];
+  }
+
+  data.events[key].push({
+    id: Date.now() + Math.random(),
+    text
+  });
+
+  input.value = "";
+
+  saveData();
+  renderCalendar();
+  renderEvents();
+});
+
+function renderEvents() {
+  const list = document.getElementById("eventList");
+  list.innerHTML = "";
+
+  const key = dateKey(selectedDate);
+  const events = data.events[key] || [];
+
+  if (events.length === 0) {
+    list.innerHTML =
+      '<li class="empty">この日の予定はないよ！</li>';
+    return;
+  }
+
+  events.forEach(event => {
+    const li = document.createElement("li");
+    li.className = "event-item";
+
+    const span = document.createElement("span");
+    span.textContent = "🌷 " + event.text;
+
+    const button = document.createElement("button");
+    button.className = "delete-btn";
+    button.textContent = "削除";
+
+    button.addEventListener("click", () => {
+      data.events[key] = data.events[key].filter(
+        item => item.id !== event.id
+      );
+
+      if (data.events[key].length === 0) {
+        delete data.events[key];
+      }
+
+      saveData();
+      renderCalendar();
+      renderEvents();
+    });
+
+    li.append(span, button);
+    list.appendChild(li);
+  });
+}
+
+// =====================
+// 初期化
+// =====================
+
+applyTimeChange();
+updatePet();
+renderTasks();
+renderCalendar();
+renderEvents();
+
+setInterval(() => {
+  const pet = data.pet;
+
+  pet.hunger = Math.max(0, pet.hunger - 0.5);
+  pet.happy = Math.max(0, pet.happy - 0.15);
+  pet.energy = Math.max(0, pet.energy - 0.2);
+  pet.lastUpdate = Date.now();
+
+  updatePet();
+}, 60000);
+</script>
+</body>
+</html>
